@@ -2,9 +2,7 @@
 
 <div align="center">
 
-<h1>CodecArena</h1>
-
-<h3>Codec Quality Assessment via Visual Reinforcement Learning</h3>
+<h1>CodecArena: Codec Quality Assessment <br> via Visual Reinforcement Learning</h3>
 
 <p>
 Jiaye Fu<sup>1,2,*</sup>, Weiqi Li<sup>1,3,*</sup>, Yanchen Zhao<sup>2</sup>, Qiankun Gao<sup>1</sup>,<br>
