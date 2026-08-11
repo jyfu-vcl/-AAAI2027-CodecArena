@@ -1,0 +1,47 @@
+# ---- training artifacts / large data (never commit) ----
+outputs/
+wandb/
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+*.ckpt
+
+# ---- logs ----
+*.log
+logs/
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---- caches ----
+.bench_frame_cache/
+*_cache/
+.cache/
+
+# ---- dataset blobs (kept out of the framework repo) ----
+data/
+dataset*/
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.npy
+*.npz
+
+# ---- os / editor ----
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# local-only results (not shipped in the open-source repo)
+RESULTS.md

@@ -1,0 +1,9 @@
+trl
+transformers
+accelerate
+datasets
+pyyaml
+av
+scipy
+pandas
+deepspeed

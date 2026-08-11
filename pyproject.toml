@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codecarena"
+version = "0.1.0"
+description = "Visual reinforcement learning for codec quality assessment"
+requires-python = ">=3.10"
+dependencies = [
+    "trl",
+    "transformers",
+    "accelerate",
+    "datasets",
+    "pyyaml",
+    "av",
+]
+
+[project.optional-dependencies]
+eval = ["scipy", "pandas"]
+gpu8 = ["deepspeed"]
+
+[tool.setuptools.packages.find]
+include = ["codecarena*"]

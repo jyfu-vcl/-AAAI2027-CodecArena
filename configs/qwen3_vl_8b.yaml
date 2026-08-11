@@ -1,0 +1,39 @@
+task: pairwise_aspect_bt_think_prefill
+output_dir: ./outputs/codecarena_aspect_qwen3vl8b_varframe_think
+
+frame_strategy: variable_frame
+variable_frames: [1, 3, 5, 7]
+prompt_builder: pairwise_aspect_frames_think
+image_prompt_builder: pairwise_aspect_image_think
+
+model:
+  path: ./models/Qwen3-VL-8B-Instruct
+
+data:
+  data_root: ./data
+  groups_file: ./data/auto-label-data-1000/groups_1500_combined.json
+  tiers_file: ./data/auto-label-data-1000/results/tiers_1500_combined.json
+  val_ids_file: ./data/auto-label-data-1000/eval_groups_300.json
+  val_groups: 300
+  pairs_per_group: 8
+
+grpo:
+  per_device_train_batch_size: 4
+  gradient_accumulation_steps: 4
+  num_generations: 8
+  learning_rate: 1.0e-6
+  beta: 1.0e-3
+  max_completion_length: 1024
+  assistant_prefill: "<think>\n"
+  enable_thinking: false
+  num_train_epochs: 2
+  temperature: 1.0
+  logging_steps: 1
+  save_steps: 50
+  save_only_model: true
+  bf16: true
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs: {use_reentrant: true}
+  use_vllm: false
+  report_to: wandb
+  run_name: codecarena_aspect_qwen3vl8b_varframe_think_kl1e-3_bs128
